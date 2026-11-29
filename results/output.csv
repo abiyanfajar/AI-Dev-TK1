@@ -1,0 +1,247 @@
+id,query,response,latency,prompt_type
+1,What is overfitting,"**Overfitting** is a common problem in machine learning and statistics where a model learns the training data *too well*, to the point that it negatively impacts the model's performance on new, unseen data. 
+
+### How it Happens
+Imagine a student preparing for a history exam by simply **memorizing the exact answers** to a specific practice test, rather than understanding the underlying historical concepts. 
+* That student will get a 100% on that exact practice test (low training error).
+* However, if the real exam asks the same questions phrased slightly differently, or covers new topics from the textbook, the student will fail (high generalization error).
+
+An overfitted machine learning model does the same thing. It memorizes the specific patterns, ""noise,"" and random fluctuations in the training dataset rather than learning the general underlying trend.
+
+### Characteristics of Overfitting
+* **Complex Model:** The model is usually too complex (e.g., a high-degree polynomial with too many parameters) relative to the amount of training data available.
+* **Great on Training Data:** The model shows high accuracy on the data it was trained on.
+* **Poor on Test Data:** The model fails to generalize and performs poorly when exposed to new data, validation data, or real-world use.
+
+### How to Prevent Overfitting
+Data scientists use several techniques to combat overfitting:
+1. **Simplify the Model:** Use a simpler model architecture with fewer parameters.
+2. **More Training Data:** Feed the model more data so it learns general rules rather than memorizing anomalies.
+3. **Cross-Validation:** Use techniques like $k$-fold cross-validation to test the model on subsets of data it hasn't seen during training.
+4. **Regularization:** Add a penalty to the model for being too complex (e.g., L1/Lasso or L2/Ridge regularization).
+5. **Early Stopping:** In neural networks, stop the training process before the model starts learning the noise in the training data.
+6. **Dropout (for Neural Networks):** Randomly ""turn off"" some neurons during training to prevent the network from relying too heavily on specific nodes.",2.319,baseline
+1,What is overfitting,"Mari kita bedah konsep **overfitting** ini langkah demi langkah agar mudah dipahami:
+
+**Langkah 1: Memahami konteks dasar (Machine Learning)**
+Dalam *machine learning* (pembelajaran mesin), kita melatih sebuah komputer menggunakan data (disebut *training data*) agar ia bisa mengenali pola dan membuat prediksi pada data baru yang belum pernah dilihat sebelumnya (*test data*).
+
+**Langkah 2: Apa itu proses belajar yang ideal?**
+Bayangkan seorang siswa yang sedang belajar untuk ujian matematika. 
+* Siswa yang ideal akan memahami **konsep** dasar dari rumus-rumus matematika. Dengan begitu, ketika ia mendapat soal baru yang bentuknya sedikit berbeda saat ujian, ia tetap bisa mengerjakannya.
+
+**Langkah 3: Apa yang dimaksud dengan ""Overfitting""?**
+*Overfitting* terjadi ketika sebuah model komputer belajar **terlalu ""pintar"" atau terlalu spesifik** terhadap data latihannya (*training data*). 
+Kembali ke analogi siswa tadi: Alih-alih memahami konsep rumus, siswa tersebut justru **menghafal mati** jawaban dari soal-soal latihan latihan sebelumnya, kata demi kata, termasuk dengan *typo* atau kesalahan kecil yang ada di soal latihan tersebut.
+
+**Langkah 4: Dampak dari Overfitting**
+Karena model tersebut menghafal data latihan alih-alih mempelajari pola umumnya:
+* Model akan sangat hebat (akurasi 99%-100%) saat dites menggunakan data latihan itu sendiri.
+* Namun, ketika diberi data baru yang sedikit berbeda di dunia nyata, performa model tersebut akan **anjlok (sangat buruk)**. Model gagal melakukan generalisasi.
+
+---
+
+### **Kesimpulan Akhir:**
+**Overfitting** adalah sebuah kondisi dalam *machine learning* di mana model komputer terlalu menghafal detail dan noise (kebisingan/kesalahan kecil) dari data latihan, sehingga gagal mengenali pola umum. Akibatnya, model memiliki performa yang sangat baik pada data latihan, tetapi sangat buruk saat dihadapkan pada data baru atau data di dunia nyata.",3.2718,cot
+1,What is overfitting,"Berikut adalah penjelasan mengenai **Overfitting** dalam format terstruktur:
+
+### 1. Definisi / Ringkasan Singkat
+**Overfitting** adalah kondisi dalam *machine learning* (pembelajaran mesin) di mana sebuah model belajar terlalu baik dari data pelatihan (*training data*), sehingga ia justru menangkap ""noise"" (derau) dan detail acak yang tidak penting, alih-alih mempelajari pola umumnya. Akibatnya, model memiliki performa yang sangat buruk saat dihadapkan pada data baru yang belum pernah dilihat sebelumnya (*unseen data*).
+
+---
+
+### 2. Poin-Poin Utama
+* **Hafal, Bukan Paham:** Model melakukan *overfitting* seperti seorang siswa yang menghafal soal latihan ujian di luar kepala, tetapi gagal ketika diberikan soal dengan angka atau bentuk yang sedikit berbeda.
+* **Kompleksitas Model:** Biasanya terjadi ketika model terlalu kompleks (misalnya, menggunakan *decision tree* yang terlalu dalam atau jaringan saraf tiruan dengan terlalu banyak parameter).
+* **Kurangnya Data Pelatihan:** Data yang terlalu sedikit tidak cukup merepresentasikan populasi dunia nyata secara akurat.
+* **Durasi Pelatihan Terlalu Lama (Over-training):** Melatih model terlalu banyak *epochs* (putaran) dapat membuatnya mulai menghafal data pelatihan.
+* **Indikator Utama:** Performa model sangat tinggi (akurasi mendekati 100%) pada data pelatihan, tetapi anjlok drastis (akurasi rendah) pada data pengujian (*testing data*).
+
+---
+
+### 3. Contoh atau Kesimpulan
+
+* **Contoh Nyata:** 
+  Bayangkan Anda sedang melatih AI untuk mengenali foto kucing. Dalam data pelatihan, semua gambar kucing berwarna hitam dan duduk di atas sofa merah. Model yang mengalami *overfitting* mungkin menyimpulkan bahwa **""kucing adalah makhluk hitam yang duduk di sofa merah""**. Ketika diberi foto kucing putih di lantai, model tersebut akan gagal mengenalinya sebagai kucing.
+
+* **Kesimpulan:** 
+  Overfitting adalah jebakan umum di mana model menjadi terlalu spesifik terhadap data masa lalunya. Untuk mencegahnya, praktisi AI menggunakan teknik seperti penambahan data (*data augmentation*), *regularization* (seperti L1/L2), *dropout*, atau menghentikan pelatihan lebih awal (*early stopping*) agar model fokus pada pola umum yang relevan.",2.4573,structured
+1,What is overfitting,"Jawaban: Overfitting adalah kondisi di mana model machine learning terlalu akurat mengenali data pelatihan, sehingga gagal memberikan prediksi yang akurat pada data baru atau data pengujian.",1.0888,few_shot
+2,Explain neural networks briefly,"**Neural networks** (specifically artificial neural networks) are a subset of machine learning inspired by the human brain. They are designed to recognize patterns and solve complex problems. 
+
+Here is how they work in a nutshell:
+
+1. **Structure:** They are made of layers of interconnected artificial neurons (nodes):
+   * **Input Layer:** Receives the raw data (e.g., pixels of an image).
+   * **Hidden Layers:** Extract features and learn complex patterns by passing data through weighted connections.
+   * **Output Layer:** Produces the final prediction or decision (e.g., ""This is a cat"").
+
+2. **Learning Process:** 
+   * **Forward Propagation:** Data flows through the network to make a guess.
+   * **Loss Function:** The network measures how wrong its guess is.
+   * **Backpropagation:** The network works backward, adjusting its internal ""weights"" (connections) to reduce the error for next time.
+
+Through millions of examples, this trial-and-error process allows the network to ""learn"" and make accurate predictions on new data. They are the backbone of modern AI technologies like image recognition, language translation, and self-driving cars.",2.3295,baseline
+2,Explain neural networks briefly,"Tentu, mari kita uraikan konsep Jaringan Syaraf Tiruan (*Neural Networks*) secara bertahap agar lebih mudah dipahami.
+
+**Langkah 1: Memahami Inspirasi Dasarnya**
+Jaringan syaraf tiruan terinspirasi dari cara kerja otak biologis manusia. Sama seperti otak manusia yang terdiri dari miliaran sel syaraf (neuron) yang saling terhubung untuk memproses informasi, *neural network* dalam komputer terdiri dari ""neuron tiruan"" (atau *nodes*) yang bekerja bersama-sama untuk memecahkan suatu masalah.
+
+**Langkah 2: Mengetahui Struktur Dasarnya**
+Sebuah *neural network* biasanya dibagi menjadi tiga bagian atau lapisan (*layers*):
+1. **Input Layer (Lapisan Masukan):** Tempat data dimasukkan ke dalam sistem (misalnya: piksel dari sebuah gambar kucing).
+2. **Hidden Layer (Lapisan Tersembunyi):** Lapisan di tengah yang bertugas mengenali pola-pola rumit dari data. Bisa ada satu atau banyak lapisan tersembunyi (inilah yang disebut *Deep Learning* jika jumlahnya sangat banyak).
+3. **Output Layer (Lapisan Keluaran):** Bagian akhir yang menghasilkan keputusan atau prediksi (misalnya: jawaban ""Ini adalah kucing"").
+
+**Langkah 3: Cara Kerja (Proses Belajar)**
+* **Bobot (*Weights*) dan Bias:** Setiap hubungan antar neuron memiliki ""bobot"" yang menentukan seberapa penting suatu informasi. 
+* **Pelatihan (*Training*):** Jaringan diberi data dalam jumlah besar. Jika tebakannya salah, sistem akan mengoreksi dirinya sendiri dengan menyesuaikan bobot tersebut (menggunakan proses bernama *backpropagation* atau propagasi balik) sampai tebakannya menjadi akurat.
+
+---
+
+**Kesimpulan Akhir:**
+*Neural Networks* (Jaringan Syaraf Tiruan) adalah sistem komputasi yang meniru cara kerja otak manusia untuk mengenali pola dari data. Dengan memproses informasi melalui lapisan-lapisan neuron tiruan dan terus belajar dari kesalahan, teknologi ini memungkinkan komputer untuk melakukan tugas-tugas kompleks seperti mengenali wajah, menerjemahkan bahasa, dan mengemudikan mobil secara otomatis.",2.9793,cot
+2,Explain neural networks briefly,"Berikut adalah penjelasan mengenai *Neural Networks* (Jaringan Saraf Tiruan) dalam format terstruktur:
+
+**1. Definisi / Ringkasan Singkat**
+*Neural Networks* (Jaringan Saraf Tiruan) adalah sistem komputasi yang terinspirasi dari struktur dan cara kerja otak biologis manusia. Teknologi ini merupakan cabang utama dari *Machine Learning* dan *Artificial Intelligence* (AI) yang dirancang untuk mengenali pola, memproses data kompleks, dan membuat keputusan atau prediksi secara mandiri melalui proses pembelajaran dari data (*training*).
+
+**2. Poin-Poin Utama**
+* **Struktur Berlapis (Layers):** Jaringan saraf terdiri dari jutaan unit pemrosesan kecil yang disebut *nodes* atau *neurons*, yang umumnya dibagi menjadi tiga jenis lapisan:
+  * *Input Layer:* Menerima data mentah dari luar.
+  * *Hidden Layers:* Melakukan perhitungan matematika yang kompleks dan mengekstrak fitur dari data.
+  * *Output Layer:* Menghasilkan prediksi atau keputusan akhir.
+* **Bobot dan Bias (*Weights and Biases*):** Setiap koneksi antar neuron memiliki ""bobot"" yang menentukan seberapa besar pengaruh suatu input. Sistem akan terus menyesuaikan bobot ini selama proses pelatihan untuk meminimalkan kesalahan.
+* **Fungsi Aktivasi (*Activation Function*):** Berfungsi untuk menentukan apakah sebuah neuron harus ""aktif"" (mengirimkan sinyal) atau tidak, berdasarkan data yang diterima.
+* **Pembelajaran (*Training*):** Menggunakan algoritma seperti *backpropagation* (propagasi balik) untuk mengevaluasi kesalahan dan memperbarui parameter jaringan agar kinerjanya semakin akurat.
+
+**3. Contoh atau Kesimpulan**
+* **Contoh Penerapan:** 
+  * Pengenalan wajah (*facial recognition*) di ponsel pintar.
+  * Fitur rekomendasi pada platform seperti Netflix atau YouTube.
+  * Asisten suara seperti Siri atau Google Assistant.
+* **Kesimpulan:** 
+  *Neural Networks* adalah fondasi dari teknologi AI modern (Deep Learning) yang memungkinkan komputer untuk belajar dari pengalaman dan data, meniru kemampuan kognitif manusia dalam menyelesaikan masalah yang sangat rumit dan tidak terstruktur.",2.3115,structured
+2,Explain neural networks briefly,"Neural networks adalah model komputasi yang terinspirasi dari otak manusia, dirancang untuk mengenali pola dan memproses informasi melalui lapisan-lapisan node (neuron) buatan yang saling terhubung.",0.9601,few_shot
+3,jelaskan perbedaan supervised dan unsupervised learning,"**Supervised Learning** (Pembelajaran Terbimbing) dan **Unsupervised Learning** (Pembelajaran Tak Terbimbing) adalah dua pendekatan utama dalam *Machine Learning* (Pembelajaran Mesin). 
+
+Perbedaan paling mendasar di antara keduanya terletak pada **penggunaan data label (label data)** selama proses pelatihan model.
+
+Berikut adalah penjelasan lengkap mengenai perbedaan keduanya:
+
+---
+
+### 1. Supervised Learning (Pembelajaran Terbimbing)
+Dalam *supervised learning*, model dilatih menggunakan **data yang sudah diberi label**. Artinya, data input (pertanyaan) sudah dilengkapi dengan output yang benar (jawaban). 
+
+*   **Cara Kerja:** Algoritma ""dibimbing"" untuk belajar dengan membandingkan prediksi yang dibuatnya dengan jawaban yang benar. Kesalahan (error) yang terjadi akan dikoreksi secara terus-menerus hingga akurasi model meningkat.
+*   **Tujuan:** Memetakan input ke output yang diketahui, biasanya untuk melakukan *prediksi* atau *klasifikasi*.
+*   **Analogi:** Seperti seorang anak belajar dengan flashcard yang di sebelah gambarnya sudah tertulis nama bendanya, ditemani oleh guru.
+*   **Contoh Tugas:**
+    *   **Klasifikasi:** Mengidentifikasi apakah email termasuk *Spam* atau *Bukan Spam*.
+    *   **Regresi:** Memprediksi harga rumah berdasarkan luas tanah, jumlah kamar, dan lokasi.
+*   **Algoritma Umum:** Linear Regression, Logistic Regression, Support Vector Machines (SVM), Decision Trees, Random Forest, dan Neural Networks.
+
+---
+
+### 2. Unsupervised Learning (Pembelajaran Tak Terbimbing)
+Dalam *unsupervised learning*, model dilatih menggunakan **data yang tidak memiliki label**. Model tidak diberi tahu jawaban yang benar, melainkan harus ""berpikir sendiri"" untuk menemukan pola, struktur, atau hubungan tersembunyi di dalam data tersebut.
+
+*   **Cara Kerja:** Algoritma menganalisis data mentah dan mencoba mengelompokkan atau mengorganisasikannya berdasarkan kesamaan, perbedaan, atau struktur tertentu tanpa panduan manusia.
+*   **Tujuan:** Menemukan pola tersembunyi atau struktur intrinsik dari data.
+*   **Analogi:** Seperti seseorang yang diberi sekotak penuh mainan berbagai bentuk dan warna tanpa petunjuk, lalu ia mengelompokkannya sendiri berdasarkan warna atau bentuk.
+*   **Contoh Tugas:**
+    *   **Clustering:** Mengelompokkan pelanggan ke dalam beberapa segmen berdasarkan perilaku belanja (tanpa kategori awal).
+    *   **Asosiasi:** Menemukan pola kebiasaan belanja, misalnya ""orang yang membeli popok seringkali juga membeli susu"" (*Market Basket Analysis*).
+    *   **Reduksi Dimensi:** Menyederhanakan data yang sangat kompleks tanpa kehilangan informasi penting (misal: PCA).
+*   **Algoritma Umum:** K-Means Clustering, Hierarchical Clustering, Principal Component Analysis (PCA), dan Apriori.
+
+---
+
+### Tabel Perbedaan Ringkas
+
+| Fitur | Supervised Learning | Unsupervised Learning |
+| :--- | :--- | :--- |
+| **Data Pelatihan** | Menggunakan data berlabel (Input + Output) | Menggunakan data tidak berlabel (Hanya Input) |
+| **Bantuan Manusia** | Tinggi (manusia menyediakan jawaban benar) | Rendah/Tidak ada (mesin mencari sendiri) |
+| **Tujuan Utama** | Prediksi, klasifikasi, dan estimasi | Pengelompokan, asosiasi, dan penemuan pola |
+| **Kompleksitas** | Umumnya lebih mudah dipahami dan dievaluasi | Lebih kompleks karena tidak ada ""kunci jawaban"" |
+| **Contoh Kasus** | Prediksi cuaca, deteksi penipuan kartu kredit | Segmentasi pasar, rekomendasi film |
+
+---
+
+### Kesimpulan
+*   Gunakan **Supervised Learning** jika Anda memiliki data historis yang jelas dan ingin memprediksi hasil untuk data baru di masa depan.
+*   Gunakan **Unsupervised Learning** jika Anda memiliki banyak data mentah dan ingin mengeksplorasi serta memahami struktur atau kelompok apa saja yang ada di dalam data tersebut.",4.4919,baseline
+3,jelaskan perbedaan supervised dan unsupervised learning,"Untuk memahami perbedaan antara **Supervised Learning** dan **Unsupervised Learning**, mari kita bedah konsep keduanya langkah demi langkah berdasarkan cara kerja, jenis data, dan contoh penggunaannya.
+
+---
+
+### **Langkah 1: Memahami *Supervised Learning* (Pembelajaran Terbimbing)**
+* **Definisi:** Ini adalah metode *machine learning* di mana model dilatih menggunakan data yang sudah diberi label (artinya data input sudah memiliki pasangan jawaban atau hasil yang benar).
+* **Analogi Sederhana:** Seperti seorang anak belajar dengan guru. Guru memberi tahu anak tersebut, ""Ini adalah gambar kucing (data + label), dan ini adalah gambar anjing."" Model belajar mengenali pola berdasarkan jawaban yang sudah disediakan.
+* **Ciri-ciri Utama:**
+  * Menggunakan data berlabel.
+  * Tujuannya adalah memetakan input ke output (prediksi/klasifikasi).
+* **Contoh Kasus:**
+  * **Klasifikasi:** Memprediksi apakah sebuah email itu *Spam* atau *Bukan Spam*.
+  * **Regresi:** Memprediksi harga rumah berdasarkan luas tanah, jumlah kamar, dan lokasinya.
+
+---
+
+### **Langkah 2: Memahami *Unsupervised Learning* (Pembelajaran Tak Terbimbing)**
+* **Definisi:** Ini adalah metode di mana model dilatih menggunakan data yang **tidak** memiliki label. Model harus bekerja sendiri untuk menemukan pola, struktur, atau hubungan tersembunyi dari data tersebut tanpa diberi tahu apa hasilnya.
+* **Analogi Sederhana:** Seperti seseorang yang diberikan sekotak buah campur (apel, pisang, jeruk) yang belum pernah ia lihat sebelumnya, lalu ia diminta mengelompokkannya sendiri berdasarkan kemiripan (warna atau bentuk) tanpa ada yang memberi tahu nama buah tersebut.
+* **Ciri-ciri Utama:**
+  * Menggunakan data tanpa label.
+  * Tujuannya adalah menemukan pola tersembunyi atau pengelompokan alami.
+* **Contoh Kasus:**
+  * **Clustering (Klasterisasi):** Mengelompokkan pelanggan berdasarkan kebiasaan belanja untuk keperluan *target marketing*.
+  * **Association (Asosiasi):** Menganalisis keranjang belanja untuk mengetahui produk apa yang sering dibeli bersamaan (misalnya: orang yang beli popok sering juga membeli susu bayi).
+
+---
+
+### **Langkah 3: Membandingkan Perbedaan Utama (Tabel Ringkasan)**
+
+| Parameter | Supervised Learning | Unsupervised Learning |
+| :--- | :--- | :--- |
+| **Data** | Menggunakan data berlabel (ada jawaban). | Menggunakan data tidak berlabel (tanpa jawaban). |
+| **Tujuan** | Memprediksi hasil atau mengklasifikasikan data baru. | Menemukan pola tersembunyi atau struktur data. |
+| **Tingkat Kompleksitas** | Umumnya lebih mudah karena ada ""kunci jawaban"". | Lebih sulit karena komputer harus menebak sendiri polanya. |
+| **Contoh Algoritma** | Linear Regression, Decision Trees, SVM, Neural Networks. | K-Means Clustering, PCA, Apriori. |
+
+---
+
+### **Kesimpulan Akhir**
+Perbedaan utama antara *supervised* dan *unsupervised learning* terletak pada **keberadaan label pada data**:
+1. **Supervised Learning** menggunakan data yang **sudah memiliki label** (ada kunci jawaban) dengan tujuan untuk melakukan prediksi atau klasifikasi.
+2. **Unsupervised Learning** menggunakan data yang **tidak memiliki label** (tanpa kunci jawaban) dengan tujuan untuk mengeksplorasi data dan menemukan pola atau kelompok secara mandiri.",3.6333,cot
+3,jelaskan perbedaan supervised dan unsupervised learning,"Berikut adalah penjelasan mengenai perbedaan antara *Supervised* dan *Unsupervised Learning* dalam format terstruktur:
+
+### 1. Definisi / Ringkasan Singkat
+* **Supervised Learning (Pembelajaran Terbimbing):** Adalah metode *machine learning* di mana model dilatih menggunakan data yang sudah diberi label (memiliki data input dan jawaban yang benar/target). Tujuannya adalah untuk memetakan input ke output yang benar.
+* **Unsupervised Learning (Pembelajaran Tak Terbimbing):** Adalah metode *machine learning* di mana model dilatih menggunakan data yang **tidak** diberi label (hanya memiliki data input tanpa ada jawaban atau target yang ditentukan sebelumnya). Tujuannya adalah untuk menemukan pola tersembunyi atau struktur intrinsik dalam data tersebut.
+
+---
+
+### 2. Poin-Poin Utama
+
+| Fitur pembanding | Supervised Learning | Unsupervised Learning |
+| :--- | :--- | :--- |
+| **Jenis Data** | Menggunakan data berlabel (ada *ground truth*). | Menggunakan data tidak berlabel. |
+| **Tujuan Utama** | Prediksi, klasifikasi, dan regresi. | Pengelompokan (*clustering*), asosiasi, dan reduksi dimensi. |
+| **Tingkat Kompleksitas** | Umumnya lebih mudah dipahami karena ada arahan yang jelas dari label. | Lebih kompleks karena mesin harus mencari pola sendiri tanpa panduan. |
+| **Contoh Algoritma** | Linear Regression, Logistic Regression, Support Vector Machines (SVM), Random Forest, Neural Networks. | K-Means Clustering, Hierarchical Clustering, Principal Component Analysis (PCA), Apriori. |
+| **Keterlibatan Manusia** | Tinggi (pada tahap awal untuk memberi label data). | Rendah (mesin bekerja secara mandiri menemukan pola). |
+
+---
+
+### 3. Contoh atau Kesimpulan
+
+* **Contoh Kasus Penggunaan:**
+    * ***Supervised Learning*:** Memprediksi harga rumah (Regresi) berdasarkan ukuran, lokasi, dan jumlah kamar; atau menyaring email spam/tidak spam (Klasifikasi) berdasarkan kata-kata di dalam email.
+    * ***Unsupervised Learning*:** Segmentasi pelanggan e-commerce (Clustering) berdasarkan kebiasaan belanja mereka tanpa kategori yang ditentukan sebelumnya, atau sistem rekomendasi produk berdasarkan pola pembelian serupa.
+
+* **Kesimpulan:** 
+    Perbedaan paling mendasar terletak pada **kehadiran label**. *Supervised learning* mirip seperti belajar dengan guru yang memberikan kunci jawaban, sangat cocok untuk tugas prediktif. Sebaliknya, *unsupervised learning* seperti menjelajahi wilayah baru tanpa peta, sangat cocok untuk menemukan struktur dan wawasan tersembunyi dari kumpulan data yang besar.",2.6382,structured
+3,jelaskan perbedaan supervised dan unsupervised learning,"Supervised learning dilatih menggunakan data berlabel (memiliki jawaban benar), sedangkan unsupervised learning menggunakan data tanpa label untuk mencari pola atau struktur tersembunyi secara mandiri.",1.0311,few_shot

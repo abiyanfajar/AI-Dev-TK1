@@ -1,0 +1,9 @@
+# Environment variables (jangan pernah upload API key ke GitHub!)
+.env
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Archive
+*.zip
